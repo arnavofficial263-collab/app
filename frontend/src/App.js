@@ -90,12 +90,12 @@ const App = () => {
             onClick={toggleMusic}
             size="sm"
             variant="outline"
-            className="bg-white/90 backdrop-blur-sm border-rose-200 hover:bg-rose-50"
+            className="bg-white/90 backdrop-blur-sm border-rose-200 hover:bg-rose-50 p-2 sm:p-3 touch-manipulation"
           >
             {isPlaying ? (
-              <Volume2 className="w-4 h-4 text-rose-600" />
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-rose-600" />
             ) : (
-              <VolumeX className="w-4 h-4 text-gray-600" />
+              <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
             )}
           </Button>
         )}
