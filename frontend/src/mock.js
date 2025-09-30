@@ -127,29 +127,47 @@ export const memoryGameData = {
   ]
 };
 
+// HOW TO CUSTOMIZE QUIZ QUESTIONS:
+// 1. Edit the questions below
+// 2. Change the question text
+// 3. Update the 4 answer options 
+// 4. Set 'correct' to the index of the right answer (0, 1, 2, or 3)
+// 5. Write a sweet explanation for each question
 export const quizGameData = {
   questions: [
     {
       question: "When did I first know I was falling for you?",
       options: ["The first text", "Your first photo", "Our first video call", "All of the above"],
-      correct: 3,
+      correct: 3, // "All of the above" is option 3 (counting from 0)
       explanation: "It was everything about you - every moment made me fall deeper! 💕"
     },
     {
       question: "What's my favorite thing about our relationship?",
       options: ["Your laugh", "How you understand me", "Our late-night talks", "Everything"],
-      correct: 3,
+      correct: 3, // "Everything" is option 3
       explanation: "I love absolutely everything about us! 😊"
     },
     {
       question: "How do I feel when I see your name on my phone?",
       options: ["Happy", "Excited", "Like my day is perfect", "All of the above"],
-      correct: 3,
+      correct: 3, // "All of the above" is option 3
       explanation: "You literally make my world brighter every single time! ✨"
-    }
+    },
+    // ADD MORE QUESTIONS HERE:
+    // {
+    //   question: "YOUR CUSTOM QUESTION HERE?",
+    //   options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+    //   correct: 2, // Change this to 0, 1, 2, or 3 for the correct answer
+    //   explanation: "Your sweet explanation here! 💖"
+    // }
   ]
 };
 
+// HOW TO CUSTOMIZE WORD COMPLETION GAME:
+// 1. Edit the sentences below
+// 2. Use ____ where you want the blank to be filled
+// 3. Provide 4 options
+// 4. Set 'correct' to the index of the best answer
 export const wordGameData = {
   sentences: [
     {
@@ -167,6 +185,12 @@ export const wordGameData = {
       options: ["talking to you", "seeing your messages", "thinking about you", "all of the above"],
       correct: 3
     }
+    // ADD MORE SENTENCES HERE:
+    // {
+    //   text: "Your custom sentence with ____",
+    //   options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+    //   correct: 1 // Set to 0, 1, 2, or 3
+    // }
   ]
 };
 
