@@ -3,99 +3,172 @@ export const mockReasons = [
     id: 1,
     title: "Your Beautiful Smile",
     description: "Every time you smile, my world lights up. Your smile is like sunshine breaking through the clouds, making everything better.",
-    icon: "Heart"
+    icon: "Heart",
+    type: "message"
   },
   {
     id: 2,
     title: "Your Kind Heart",
     description: "The way you care for others and show compassion to everyone around you makes me fall in love with you more every day.",
-    icon: "Heart"
+    icon: "Heart",
+    type: "message"
   },
   {
     id: 3,
-    title: "Your Laugh",
-    description: "Your laugh is my favorite sound in the world. It's contagious and fills my heart with so much joy and warmth.",
-    icon: "Smile"
+    title: "Memory Game",
+    description: "Let's play our favorite matching game! Find all the pairs that remind me of us 💕",
+    icon: "Gamepad2",
+    type: "memory-game"
   },
   {
     id: 4,
     title: "Your Dreams",
     description: "I love how passionate you are about your dreams and goals. Your determination inspires me to be better every day.",
-    icon: "Star"
+    icon: "Star",
+    type: "message"
   },
   {
     id: 5,
     title: "Your Voice",
     description: "Whether we're talking for hours or you're singing along to your favorite song, your voice is music to my ears.",
-    icon: "Music"
+    icon: "Music",
+    type: "message"
   },
   {
     id: 6,
-    title: "Your Hugs",
-    description: "Even though we're miles apart, I still remember how safe and loved I feel in your arms. Can't wait for our next hug.",
-    icon: "Heart"
+    title: "Love Quiz Time!",
+    description: "How well do you know how much I love you? Let's find out! 😊",
+    icon: "HelpCircle",
+    type: "quiz-game"
   },
   {
     id: 7,
     title: "Your Intelligence",
     description: "You're so smart and thoughtful. I love our deep conversations and how you see the world in your own unique way.",
-    icon: "Brain"
+    icon: "Brain",
+    type: "message"
   },
   {
     id: 8,
     title: "Your Strength",
     description: "You're stronger than you know. The way you handle challenges and keep going amazes me every single day.",
-    icon: "Zap"
+    icon: "Zap",
+    type: "message"
   },
   {
     id: 9,
-    title: "Your Eyes",
-    description: "I could get lost in your eyes for hours. They're so beautiful and expressive, telling stories without words.",
-    icon: "Eye"
+    title: "Draw Our Love",
+    description: "Draw something that represents our love! Use your finger to create art 🎨",
+    icon: "Brush",
+    type: "drawing-game"
   },
   {
     id: 10,
     title: "Your Creativity",
     description: "The way you express yourself creatively is amazing. You see beauty everywhere and create magic out of ordinary moments.",
-    icon: "Palette"
+    icon: "Palette",
+    type: "message"
   },
   {
     id: 11,
     title: "Your Support",
     description: "You believe in me even when I don't believe in myself. Your support gives me strength to chase my dreams.",
-    icon: "Shield"
+    icon: "Shield",
+    type: "message"
   },
   {
     id: 12,
-    title: "Your Texts",
-    description: "Every text from you makes my day brighter. Your sweet messages are like little gifts that make me smile instantly.",
-    icon: "MessageCircle"
+    title: "Complete My Heart",
+    description: "Help me complete these sentences about our love! 💖",
+    icon: "PenTool",
+    type: "word-game"
   },
   {
     id: 13,
     title: "Your Patience",
     description: "Thank you for being so patient with our long-distance relationship. Your understanding means everything to me.",
-    icon: "Clock"
+    icon: "Clock",
+    type: "message"
   },
   {
     id: 14,
     title: "Your Dancing",
     description: "I love watching you dance, even through video calls. Your joy and energy when you move to music is infectious.",
-    icon: "Music2"
+    icon: "Music2",
+    type: "message"
   },
   {
     id: 15,
-    title: "Your Future",
-    description: "I'm so excited about our future together. Every plan we make fills me with hope and anticipation.",
-    icon: "Calendar"
+    title: "Puzzle of Us",
+    description: "Put together this heart puzzle that shows our journey together! 🧩",
+    icon: "Puzzle",
+    type: "puzzle-game"
   },
   {
     id: 16,
     title: "Simply Being You",
     description: "Most of all, I love you for exactly who you are. You're perfect just the way you are, and I wouldn't change a thing.",
-    icon: "Sparkles"
+    icon: "Sparkles",
+    type: "message"
   }
 ];
+
+// Game data
+export const memoryGameData = {
+  cards: [
+    { id: 1, icon: "Heart", matched: false },
+    { id: 2, icon: "Heart", matched: false },
+    { id: 3, icon: "Star", matched: false },
+    { id: 4, icon: "Star", matched: false },
+    { id: 5, icon: "Music", matched: false },
+    { id: 6, icon: "Music", matched: false },
+    { id: 7, icon: "Gift", matched: false },
+    { id: 8, icon: "Gift", matched: false }
+  ]
+};
+
+export const quizGameData = {
+  questions: [
+    {
+      question: "When did I first know I was falling for you?",
+      options: ["The first text", "Your first photo", "Our first video call", "All of the above"],
+      correct: 3,
+      explanation: "It was everything about you - every moment made me fall deeper! 💕"
+    },
+    {
+      question: "What's my favorite thing about our relationship?",
+      options: ["Your laugh", "How you understand me", "Our late-night talks", "Everything"],
+      correct: 3,
+      explanation: "I love absolutely everything about us! 😊"
+    },
+    {
+      question: "How do I feel when I see your name on my phone?",
+      options: ["Happy", "Excited", "Like my day is perfect", "All of the above"],
+      correct: 3,
+      explanation: "You literally make my world brighter every single time! ✨"
+    }
+  ]
+};
+
+export const wordGameData = {
+  sentences: [
+    {
+      text: "You make my heart ____",
+      options: ["skip beats", "sing", "flutter", "all of the above"],
+      correct: 3
+    },
+    {
+      text: "Distance means nothing because ____",
+      options: ["love conquers all", "you're worth waiting for", "our hearts are connected", "all of the above"],
+      correct: 3
+    },
+    {
+      text: "My favorite part of each day is ____",
+      options: ["talking to you", "seeing your messages", "thinking about you", "all of the above"],
+      correct: 3
+    }
+  ]
+};
 
 export const birthdayMessage = {
   title: "Happy 16th Birthday, My Love!",
