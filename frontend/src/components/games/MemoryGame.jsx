@@ -10,55 +10,71 @@ const MemoryGame = ({ onComplete }) => {
   const [matchedPairs, setMatchedPairs] = useState(0);
   const [moves, setMoves] = useState(0);
   const [gameComplete, setGameComplete] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
-    // Shuffle cards
+    // Shuffle cards and assign unique indexes
     const shuffled = [...memoryGameData.cards].sort(() => Math.random() - 0.5);
-    setCards(shuffled.map((card, index) => ({ ...card, index, flipped: false })));
+    setCards(shuffled.map((card, index) => ({ 
+      ...card, 
+      uniqueId: `${card.id}-${index}`,
+      index, 
+      flipped: false,
+      matched: false
+    })));
   }, []);
 
   useEffect(() => {
-    if (flippedCards.length === 2) {
-      setMoves(moves + 1);
-      const [first, second] = flippedCards;
+    if (flippedCards.length === 2 && !isProcessing) {
+      setIsProcessing(true);
+      setMoves(prev => prev + 1);
       
-      if (cards[first].icon === cards[second].icon) {
+      const [firstIndex, secondIndex] = flippedCards;
+      const firstCard = cards[firstIndex];
+      const secondCard = cards[secondIndex];
+      
+      if (firstCard && secondCard && firstCard.icon === secondCard.icon) {
         // Match found
         setTimeout(() => {
           setCards(prev => prev.map(card => 
-            card.index === first || card.index === second 
-              ? { ...card, matched: true }
+            card.index === firstIndex || card.index === secondIndex 
+              ? { ...card, matched: true, flipped: true }
               : card
           ));
-          setMatchedPairs(matchedPairs + 1);
+          setMatchedPairs(prev => prev + 1);
           setFlippedCards([]);
+          setIsProcessing(false);
           
-          if (matchedPairs + 1 === memoryGameData.cards.length / 2) {
+          // Check if game is complete
+          if (matchedPairs + 1 >= memoryGameData.cards.length / 2) {
             setGameComplete(true);
             setTimeout(() => onComplete(), 1500);
           }
-        }, 1000);
+        }, 800);
       } else {
-        // No match
+        // No match - flip back
         setTimeout(() => {
           setCards(prev => prev.map(card => 
-            card.index === first || card.index === second 
+            card.index === firstIndex || card.index === secondIndex 
               ? { ...card, flipped: false }
               : card
           ));
           setFlippedCards([]);
-        }, 1000);
+          setIsProcessing(false);
+        }, 800);
       }
     }
-  }, [flippedCards, cards, matchedPairs, moves, onComplete]);
+  }, [flippedCards, cards, matchedPairs, onComplete, isProcessing]);
 
   const handleCardClick = (index) => {
-    if (flippedCards.length === 2 || cards[index].flipped || cards[index].matched) return;
+    if (isProcessing || flippedCards.length >= 2 || cards[index]?.flipped || cards[index]?.matched) {
+      return;
+    }
     
     setCards(prev => prev.map(card => 
       card.index === index ? { ...card, flipped: true } : card
     ));
-    setFlippedCards([...flippedCards, index]);
+    setFlippedCards(prev => [...prev, index]);
   };
 
   if (gameComplete) {
