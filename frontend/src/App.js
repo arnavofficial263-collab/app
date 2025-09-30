@@ -70,7 +70,7 @@ const App = () => {
   return (
     <div className="App">
       {/* Music Upload and Controls */}
-      <div className="fixed top-4 right-4 z-50 flex flex-col gap-2">
+      <div className="fixed top-2 right-2 sm:top-4 sm:right-4 z-50 flex flex-col gap-2">
         {!audioFile && (
           <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-rose-200">
             <Button
