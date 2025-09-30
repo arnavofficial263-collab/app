@@ -72,16 +72,16 @@ const App = () => {
       {/* Music Upload and Controls */}
       <div className="fixed top-2 right-2 sm:top-4 sm:right-4 z-50 flex flex-col gap-2">
         {!audioFile && (
-          <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-rose-200">
+          <div className="bg-white/90 backdrop-blur-sm rounded-lg p-2 sm:p-3 shadow-lg border border-rose-200">
             <Button
               onClick={() => fileInputRef.current?.click()}
               size="sm"
-              className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white"
+              className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white text-xs sm:text-sm touch-manipulation"
             >
-              <Upload className="w-4 h-4 mr-2" />
+              <Upload className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
               Add Music
             </Button>
-            <p className="text-xs text-gray-600 mt-1">Upload an MP3 file</p>
+            <p className="text-xs text-gray-600 mt-1 hidden sm:block">Upload an MP3 file</p>
           </div>
         )}
         
