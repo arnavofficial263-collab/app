@@ -98,24 +98,29 @@ const MemoryGame = ({ onComplete }) => {
         </div>
       </div>
       
-      <div className="grid grid-cols-4 gap-2 max-w-sm mx-auto">
+      <div className="grid grid-cols-4 gap-2 max-w-xs sm:max-w-sm mx-auto touch-manipulation">
         {cards.map((card) => {
           const IconComponent = LucideIcons[card.icon];
+          const isFlipped = card.flipped || card.matched;
           return (
             <Card 
-              key={card.index}
-              className={`aspect-square p-2 cursor-pointer transition-all duration-300 transform ${
-                card.flipped || card.matched 
-                  ? 'bg-gradient-to-br from-rose-200 to-pink-200 scale-105' 
-                  : 'bg-gradient-to-br from-gray-200 to-gray-300 hover:scale-105'
-              }`}
+              key={card.uniqueId}
+              className={`aspect-square p-2 cursor-pointer transition-all duration-300 transform touch-manipulation select-none ${
+                isFlipped
+                  ? 'bg-gradient-to-br from-rose-200 to-pink-200 scale-105 border-rose-300' 
+                  : 'bg-gradient-to-br from-gray-200 to-gray-300 hover:scale-105 active:scale-95 border-gray-300'
+              } ${isProcessing ? 'pointer-events-none' : ''}`}
               onClick={() => handleCardClick(card.index)}
+              onTouchEnd={(e) => {
+                e.preventDefault();
+                handleCardClick(card.index);
+              }}
             >
               <div className="h-full flex items-center justify-center">
-                {card.flipped || card.matched ? (
-                  <IconComponent className="w-6 h-6 text-rose-600" />
+                {isFlipped ? (
+                  <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-rose-600" />
                 ) : (
-                  <div className="w-6 h-6 bg-gray-400 rounded"></div>
+                  <div className="w-5 h-5 sm:w-6 sm:h-6 bg-gray-400 rounded"></div>
                 )}
               </div>
             </Card>
