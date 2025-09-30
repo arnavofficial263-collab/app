@@ -58,4 +58,72 @@ const App = () => {
         }, 100);
       }
     }
-  };\n  \n  useEffect(() => {\n    if (audioRef.current && audioFile) {\n      audioRef.current.loop = true;\n      audioRef.current.volume = 0.3; // Set to 30% volume\n    }\n  }, [audioFile]);\n  \n  return (\n    <div className=\"App\">\n      {/* Music Upload and Controls */}\n      <div className=\"fixed top-4 right-4 z-50 flex flex-col gap-2\">\n        {!audioFile && (\n          <div className=\"bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-rose-200\">\n            <Button\n              onClick={() => fileInputRef.current?.click()}\n              size=\"sm\"\n              className=\"bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white\"\n            >\n              <Upload className=\"w-4 h-4 mr-2\" />\n              Add Music\n            </Button>\n            <p className=\"text-xs text-gray-600 mt-1\">Upload an MP3 file</p>\n          </div>\n        )}\n        \n        {audioFile && (\n          <Button\n            onClick={toggleMusic}\n            size=\"sm\"\n            variant=\"outline\"\n            className=\"bg-white/90 backdrop-blur-sm border-rose-200 hover:bg-rose-50\"\n          >\n            {isPlaying ? (\n              <Volume2 className=\"w-4 h-4 text-rose-600\" />\n            ) : (\n              <VolumeX className=\"w-4 h-4 text-gray-600\" />\n            )}\n          </Button>\n        )}\n      </div>\n      \n      {/* Hidden file input */}\n      <input\n        ref={fileInputRef}\n        type=\"file\"\n        accept=\"audio/*\"\n        onChange={handleFileUpload}\n        className=\"hidden\"\n      />\n      \n      {/* Background audio */}\n      {audioFile && (\n        <audio ref={audioRef} src={audioFile} preload=\"auto\" />\n      )}\n      \n      {/* Main content */}\n      {currentView === 'landing' ? (\n        <LandingPage onStart={handleStart} />\n      ) : (\n        <ReasonsGrid onBack={handleBack} />\n      )}\n      <Toaster />\n    </div>\n  );\n};\n\nexport default App;
+  };
+  
+  useEffect(() => {
+    if (audioRef.current && audioFile) {
+      audioRef.current.loop = true;
+      audioRef.current.volume = 0.3; // Set to 30% volume
+    }
+  }, [audioFile]);
+  
+  return (
+    <div className="App">
+      {/* Music Upload and Controls */}
+      <div className="fixed top-4 right-4 z-50 flex flex-col gap-2">
+        {!audioFile && (
+          <div className="bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-rose-200">
+            <Button
+              onClick={() => fileInputRef.current?.click()}
+              size="sm"
+              className="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white"
+            >
+              <Upload className="w-4 h-4 mr-2" />
+              Add Music
+            </Button>
+            <p className="text-xs text-gray-600 mt-1">Upload an MP3 file</p>
+          </div>
+        )}
+        
+        {audioFile && (
+          <Button
+            onClick={toggleMusic}
+            size="sm"
+            variant="outline"
+            className="bg-white/90 backdrop-blur-sm border-rose-200 hover:bg-rose-50"
+          >
+            {isPlaying ? (
+              <Volume2 className="w-4 h-4 text-rose-600" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-gray-600" />
+            )}
+          </Button>
+        )}
+      </div>
+      
+      {/* Hidden file input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="audio/*"
+        onChange={handleFileUpload}
+        className="hidden"
+      />
+      
+      {/* Background audio */}
+      {audioFile && (
+        <audio ref={audioRef} src={audioFile} preload="auto" />
+      )}
+      
+      {/* Main content */}
+      {currentView === 'landing' ? (
+        <LandingPage onStart={handleStart} />
+      ) : (
+        <ReasonsGrid onBack={handleBack} />
+      )}
+      <Toaster />
+    </div>
+  );
+};
+
+export default App;
